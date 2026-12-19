@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1118">
+  <title>BLACKSITE: OPERATION DUSK</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="loading">
+    <div>
+      <h1>BLACKSITE</h1>
+      <p id="status-text">جاري تجهيز المهمة...</p>
+    </div>
+  </div>
+
+  <main id="game-shell">
+    <section id="hud">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">B</span>
+          <div><strong>BLACKSITE</strong><small>OPERATION DUSK</small></div>
+        </div>
+        <div class="mission"><span class="live-dot"></span> العملية: الغسق</div>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="إيقاف مؤقت">Ⅱ</button>
+      </header>
+
+      <div class="compass">N <span>◆</span> E</div>
+      <aside class="objective-panel">
+        <small>الهدف الحالي</small>
+        <strong id="objective-text">تقدّم بحذر نحو منطقة العمليات</strong>
+        <div class="objective-line"><span id="objective-progress"></span></div>
+      </aside>
+      <div id="alert" class="alert hidden"></div>
+      <div id="toast" class="toast hidden"></div>
+
+      <section class="status-panel">
+        <div>الصحة <strong id="health-number">100</strong><div class="health-track"><span id="health-fill"></span></div></div>
+        <div>السلاح <strong id="weapon-name">بندقية تكتيكية</strong></div>
+        <div>الذخيرة <strong><span id="ammo-number">30</span> / <span id="reserve-number">120</span></strong></div>
+      </section>
+
+      <div class="mobile-controls">
+        <div id="joystick" class="joystick" aria-label="عصا الحركة"><div id="stick" class="stick"></div></div>
+        <div class="action-controls">
+          <button id="aim-btn" class="control" type="button" aria-label="تصويب">◎</button>
+          <button id="fire-btn" class="control fire" type="button" aria-label="إطلاق">●</button>
+          <button id="reload-btn" class="control" type="button" aria-label="إعادة تعبئة">↻</button>
+          <button id="jump-btn" class="control" type="button" aria-label="قفز">↑</button>
+          <button id="crouch-btn" class="control" type="button" aria-label="انحناء">↓</button>
+          <button id="prone-btn" class="control" type="button" aria-label="انبطاح">⌄</button>
+          <button id="stand-btn" class="control" type="button" aria-label="وقوف">↥</button>
+          <button id="weapon-btn" class="control" type="button" aria-label="تبديل السلاح">⚔</button>
+          <button id="interact-btn" class="control" type="button" aria-label="تفاعل">E</button>
+          <button id="view-btn" class="control" type="button" aria-label="تغيير المنظور">◉</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="screen-menu">
+      <div class="menu-card">
+        <p class="eyebrow">TACTICAL COMBAT SIMULATION</p>
+        <h1>BLACKSITE</h1>
+        <h2>OPERATION DUSK</h2>
+        <p>استعد للمهمة. تحرّك بحذر وراقب محيطك.</p>
+        <button id="start-btn" class="primary-btn" type="button">ابدأ المهمة</button>
+      </div>
+    </section>
+
+    <section id="pause-menu" class="screen-menu hidden">
+      <div class="menu-card">
+        <h2>إيقاف مؤقت</h2>
+        <button id="resume-btn" class="primary-btn" type="button">متابعة</button>
+        <button id="restart-btn" class="secondary-btn" type="button">إعادة المهمة</button>
+      </div>
+    </section>
+
+    <section id="result-menu" class="screen-menu hidden">
+      <div class="menu-card">
+        <h2 id="result-title">انتهت المهمة</h2>
+        <p id="result-text"></p>
+        <button id="again-btn" class="primary-btn" type="button">إعادة المحاولة</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
